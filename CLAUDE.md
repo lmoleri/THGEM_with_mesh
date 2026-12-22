@@ -239,18 +239,18 @@ stay noted.
 ## Repository situation
 
 This project has **its own git repository**, remote `git@github.com:lmoleri/THGEM_with_mesh.git`,
-currently at `a560abd` and in sync with origin.
+and is in sync with origin.
 
 It also sits inside the working tree of a *different* repository — `Garfield++/` is
 `git@github.com:lmoleri/tgc-garfield.git`, which carries the other `projects/*` siblings. That
 workspace repo excludes `projects/THGEM_mesh/` via a `.gitignore` rule, following the same pattern it
 already uses for `parallel_plate`, `THGEM`, `double_THGEM` and `gas_studies`.
 
-**One thing is outstanding there:** commit `a206329` in the workspace repo adds that exclusion rule
-and is **local only, one commit ahead of `origin/main`**. It was never pushed because the user
-authorised only `THGEM_with_mesh` as a push target. Either push it or leave it, but do not be
-surprised by it — and do not push the workspace repo without asking, since it contains other people's
-work in `projects/tgc/`.
+That rule is commit `a206329`, and it is **on `origin/main`** — nothing about this project is
+pending in the workspace repo. Two consequences worth knowing. First, a `git status` run from
+`Garfield++/` will never show this project's files, so check the right repository before concluding
+that work is uncommitted. Second, **do not push the workspace repo without asking**: it carries
+active work in `projects/tgc/` and other siblings that has nothing to do with this project.
 
 Sibling projects worth reading for context: `../double_THGEM` is the direct parent this was ported
 from (and the source of the cache-key bug noted above), `../THGEM` and `../parallel_plate` share the
